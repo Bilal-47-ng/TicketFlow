@@ -221,3 +221,33 @@ export async function getTicketStatistics(
     resolved: Number(result.rows[0].resolved),
   };
 }
+
+export async function getTicketCreationHistory(
+  userId: string,
+): Promise<{ date: string; count: number }[]> {
+  const result = await pool.query<{ date: string; count: number }>(
+    `
+    WITH days AS (
+      SELECT generate_series(
+      CURRENT_DATE - INTERVAL '29 days',
+      CURRENT_DATE,
+      INTERVAL '1 day'
+      )::date AS day
+    )
+
+    SELECT
+      TO_CHAR(days.day, 'YYYY-MM-DD') AS date,
+      COUNT(t.id)::int AS count
+    FROM days
+    LEFT JOIN tickets t
+      ON t.user_id = $1
+      AND t.created_at >= days.day
+      AND t.created_at < days.day + INTERVAL '1 day'
+    GROUP BY days.day
+    ORDER BY days.day
+    `,
+    [userId],
+  );
+
+  return result.rows;
+}

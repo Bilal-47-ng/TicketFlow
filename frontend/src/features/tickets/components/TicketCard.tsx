@@ -16,13 +16,18 @@ const priorityStyles = {
   URGENT: "bg-red-100 text-red-700",
 };
 
+type TicketCardProps = Ticket & {
+  showDescription?: boolean;
+};
+
 function TicketCard({
   title,
   description,
   status,
   priority,
   created_at,
-}: Ticket) {
+  showDescription = true,
+}: TicketCardProps) {
   return (
     <div className="bg-white border rounded-xl p-5 border-slate-200 shadow-sm hover:shadow-md transition-shadow space-y-3">
       <div className="flex items-center justify-between gap-3">
@@ -34,7 +39,9 @@ function TicketCard({
         </span>
       </div>
 
-      <p className="text-sm text-slate-600 line-clamp-2">{description}</p>
+      <p className="text-sm text-slate-600 line-clamp-2">
+        {showDescription && description}
+      </p>
 
       <div className="flex items-center justify-between gap-3">
         <p className={`${badgeBaseStyles} ${priorityStyles[priority]}`}>

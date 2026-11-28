@@ -30,3 +30,25 @@ export type CreateTicketInput = {
   title: string;
   description: string;
 };
+
+export type TicketStatistics = {
+  total: number;
+  open: number;
+  in_progress: number;
+  resolved: number;
+};
+
+export type TicketStatisticsResponse = {
+  success: boolean;
+  data: TicketStatistics;
+};
+
+export type TicketCreationHistory = {
+  date: string;
+  count: number;
+};
+
+export type TicketCreationHistoryResponse = {
+  success: boolean;
+  data: TicketCreationHistory[];
+};

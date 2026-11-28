@@ -3,6 +3,7 @@ import deleteTicketController, {
   createTicketController,
   getAllTicketController,
   getTicketControllerById,
+  getTicketCreationHistoryController,
   getTicketStatisticsController,
   updateTicketController,
 } from "./ticket.controller.js";
@@ -13,6 +14,7 @@ ticketRouter.use(requireAuth);
 
 ticketRouter.get("/", getAllTicketController);
 ticketRouter.get("/statistics", getTicketStatisticsController);
+ticketRouter.get("/creation-history", getTicketCreationHistoryController);
 ticketRouter.get("/:id", getTicketControllerById);
 ticketRouter.post("/", createTicketController);
 ticketRouter.patch("/:id", updateTicketController);

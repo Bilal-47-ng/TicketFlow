@@ -11,6 +11,7 @@ import {
   deleteTicket,
   getAllTickets,
   getTicketById,
+  getTicketCreationHistory,
   getTicketStatistics,
   updateTicket,
 } from "./ticket.service.js";
@@ -331,6 +332,20 @@ export async function getTicketStatisticsController(
   const userId = req.session.userId!;
 
   const result = await getTicketStatistics(userId);
+
+  return res.status(200).json({
+    success: true,
+    data: result,
+  });
+}
+
+export async function getTicketCreationHistoryController(
+  req: Request,
+  res: Response,
+) {
+  const userId = req.session.userId!;
+
+  const result = await getTicketCreationHistory(userId);
 
   return res.status(200).json({
     success: true,
