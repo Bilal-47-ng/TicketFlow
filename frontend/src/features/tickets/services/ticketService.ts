@@ -21,6 +21,12 @@ export async function getTickets(
   return response.data;
 }
 
+export async function getTicketById(id: string): Promise<ApiResponse<Ticket>> {
+  const response = await api.get<ApiResponse<Ticket>>(`/api/tickets/${id}`);
+
+  return response.data;
+}
+
 export async function createTicket(
   title: string,
   description: string,

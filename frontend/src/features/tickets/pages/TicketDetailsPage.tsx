@@ -1,5 +1,117 @@
+import { Link, useParams } from "react-router-dom";
+import useTicket from "../hooks/useTicket";
+import { priorityStyles, statusStyles } from "../constants/ticketStyles";
+
 function TicketDetailPage() {
-  return <div></div>;
+  const { id } = useParams();
+  const { data, isLoading, isError } = useTicket(id);
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen justify-center items-center text-base text-slate-500">
+        Loading...
+      </div>
+    );
+  }
+  if (isError) {
+    return (
+      <div className="flex min-h-screen justify-center items-center text-base text-red-500">
+        Failed to load ticket...
+      </div>
+    );
+  }
+
+  const ticket = data?.data;
+
+  if (!ticket) {
+    return (
+      <div className="flex min-h-screen items-center justify-center text-slate-500">
+        Ticket not found.
+      </div>
+    );
+  }
+
+  const createdAt = new Date(ticket.created_at).toLocaleString();
+  const updatedAt = new Date(ticket.updated_at).toLocaleString();
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-6">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section>
+          <div className="flex flex-col gap-5">
+            <div className="flex justify-between">
+              <Link to="/tickets" className="text-blue-600">
+                Back to tickets →
+              </Link>
+              <p
+                className={`rounded-full px-3 py-1 text-xs font-semibold ${statusStyles[ticket.status]}`}>
+                {ticket.status}
+              </p>
+            </div>
+
+            <p className="text-lg font-bold">{ticket.title}</p>
+
+            <p className="text-sm text-slate-500">{ticket.id}</p>
+          </div>
+        </section>
+
+        <hr className="my-6 border-slate-200" />
+
+        <section className="flex flex-col">
+          <h2 className="text-lg font-semibold">Description</h2>
+          <p className="text-sm text-slate-600">{ticket.description}</p>
+        </section>
+
+        <hr className="my-6 border-slate-200" />
+
+        <section className="flex flex-col gap-5">
+          <h2 className="text-lg font-semibold">Ticket Information</h2>
+          <div className="flex justify-between">
+            <span className="text-slate-700">Priority</span>
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${priorityStyles[ticket.priority]}`}>
+              {ticket.priority}
+            </span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-slate-700">Created</span>
+            <span className="text-lg font-semibold">{createdAt}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-slate-700">Last updated</span>
+            <span className="text-lg font-semibold">{updatedAt}</span>
+          </div>
+        </section>
+
+        <hr className="my-6 border-slate-200" />
+
+        <section className="flex flex-col gap-4">
+          <h2 className="text-lg font-semibold">Actions</h2>
+
+          <div className="inline-flex gap-2">
+            <p className="rounded-full px-2 py-1 text-xl bg-blue-300 text-blue-600">
+              Edit ticket
+            </p>
+            <p className="rounded-full px-2 py-1 text-xl bg-green-300 text-green-600">
+              Change status
+            </p>
+            <p className="rounded-full px-2 py-1 text-xl bg-red-300 text-red-600">
+              Delete
+            </p>
+          </div>
+        </section>
+
+        <hr className="my-6 border-slate-200" />
+
+        <section className="flex flex-col">
+          <h2 className="text-lg font-semibold">Comments</h2>
+          <p className="text-slate-500">
+            Conversation and discussion related to this ticket
+          </p>
+        </section>
+      </div>
+    </div>
+  );
 }
 
 export default TicketDetailPage;
