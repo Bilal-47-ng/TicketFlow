@@ -3,6 +3,7 @@ import type {
   TicketCreationHistoryResponse,
   TicketsResponse,
   TicketStatisticsResponse,
+  UpdateTicketInput,
 } from "../types/ticket.types";
 import api from "../../../lib/axios";
 import type { ApiResponse } from "../../auth/types/auth.types";
@@ -50,6 +51,18 @@ export async function getTicketStatistics(): Promise<TicketStatisticsResponse> {
 export async function getTicketCreationHistory(): Promise<TicketCreationHistoryResponse> {
   const response = await api.get<TicketCreationHistoryResponse>(
     "/api/tickets/creation-history",
+  );
+
+  return response.data;
+}
+
+export async function updateTicket(
+  data: UpdateTicketInput,
+  id: string,
+): Promise<ApiResponse<Ticket>> {
+  const response = await api.patch<ApiResponse<Ticket>>(
+    `/api/tickets/${id}`,
+    data,
   );
 
   return response.data;

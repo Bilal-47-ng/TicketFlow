@@ -1,8 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import useTicket from "../hooks/useTicket";
 import { priorityStyles, statusStyles } from "../constants/ticketStyles";
+import { EditTicketForm } from "../components/EditTicketForm";
+import { useState } from "react";
 
 function TicketDetailPage() {
+  const [isEditing, setIsEditing] = useState(false);
   const { id } = useParams();
   const { data, isLoading, isError } = useTicket(id);
 
@@ -88,14 +91,23 @@ function TicketDetailPage() {
         <section className="flex flex-col gap-4">
           <h2 className="text-lg font-semibold">Actions</h2>
 
-          <div className="inline-flex gap-2">
-            <p className="rounded-full px-2 py-1 text-xl bg-blue-300 text-blue-600">
-              Edit ticket
-            </p>
-            <p className="rounded-full px-2 py-1 text-xl bg-green-300 text-green-600">
+          <div className="flex flex-col gap-4">
+            {isEditing ? (
+              <EditTicketForm
+                ticket={ticket}
+                onCancel={() => setIsEditing(false)}
+              />
+            ) : (
+              <button
+                onClick={() => setIsEditing(true)}
+                className="rounded-full bg-blue-100 text-blue-600 px-3 py-1 text-xl">
+                Edit
+              </button>
+            )}
+            <p className="rounded-full bg-green-100 text-green-600 px-3 py-1 text-xl">
               Change status
             </p>
-            <p className="rounded-full px-2 py-1 text-xl bg-red-300 text-red-600">
+            <p className="rounded-full  bg-red-100 text-red-600 px-3 py-1 text-xl">
               Delete
             </p>
           </div>

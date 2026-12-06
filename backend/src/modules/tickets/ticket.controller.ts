@@ -141,6 +141,34 @@ export async function getTicketControllerById(
   });
 }
 
+export async function getTicketStatisticsController(
+  req: Request,
+  res: Response,
+) {
+  const userId = req.session.userId!;
+
+  const result = await getTicketStatistics(userId);
+
+  return res.status(200).json({
+    success: true,
+    data: result,
+  });
+}
+
+export async function getTicketCreationHistoryController(
+  req: Request,
+  res: Response,
+) {
+  const userId = req.session.userId!;
+
+  const result = await getTicketCreationHistory(userId);
+
+  return res.status(200).json({
+    success: true,
+    data: result,
+  });
+}
+
 export async function createTicketController(req: Request, res: Response) {
   const { title, description } = req.body;
 
@@ -322,33 +350,5 @@ export default async function deleteTicketController(
   return res.status(200).json({
     success: true,
     data,
-  });
-}
-
-export async function getTicketStatisticsController(
-  req: Request,
-  res: Response,
-) {
-  const userId = req.session.userId!;
-
-  const result = await getTicketStatistics(userId);
-
-  return res.status(200).json({
-    success: true,
-    data: result,
-  });
-}
-
-export async function getTicketCreationHistoryController(
-  req: Request,
-  res: Response,
-) {
-  const userId = req.session.userId!;
-
-  const result = await getTicketCreationHistory(userId);
-
-  return res.status(200).json({
-    success: true,
-    data: result,
   });
 }

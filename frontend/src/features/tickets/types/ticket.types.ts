@@ -52,3 +52,10 @@ export type TicketCreationHistoryResponse = {
   success: boolean;
   data: TicketCreationHistory[];
 };
+
+export type UpdateTicketInput = {
+  title: string;
+  description: string;
+  status: TicketStatus;
+  priority: TicketPriority;
+};
