@@ -67,3 +67,9 @@ export async function updateTicket(
 
   return response.data;
 }
+
+export async function deleteTicket(id: string): Promise<ApiResponse<Ticket>> {
+  const response = await api.delete<ApiResponse<Ticket>>(`/api/tickets/${id}`);
+
+  return response.data;
+}

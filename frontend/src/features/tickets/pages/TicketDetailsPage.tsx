@@ -1,13 +1,17 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import useTicket from "../hooks/useTicket";
 import { priorityStyles, statusStyles } from "../constants/ticketStyles";
 import { EditTicketForm } from "../components/EditTicketForm";
 import { useState } from "react";
+import useDeleteTicket from "../hooks/useDeleteTicket";
 
 function TicketDetailPage() {
   const [isEditing, setIsEditing] = useState(false);
   const { id } = useParams();
   const { data, isLoading, isError } = useTicket(id);
+
+  const navigate = useNavigate();
+  const deleteMutation = useDeleteTicket();
 
   if (isLoading) {
     return (
@@ -37,6 +41,24 @@ function TicketDetailPage() {
   const createdAt = new Date(ticket.created_at).toLocaleString();
   const updatedAt = new Date(ticket.updated_at).toLocaleString();
 
+  function handleOnDelete() {
+    const confirmed = window.confirm("Are you sure?");
+
+    if (!ticket) {
+      return (
+        <div className="flex min-h-screen items-center justify-center text-slate-500">
+          Ticket not found.
+        </div>
+      );
+    }
+    if (confirmed) {
+      deleteMutation.mutate(ticket.id, {
+        onSuccess: () => {
+          navigate("/tickets");
+        },
+      });
+    }
+  }
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -91,25 +113,30 @@ function TicketDetailPage() {
         <section className="flex flex-col gap-4">
           <h2 className="text-lg font-semibold">Actions</h2>
 
-          <div className="flex flex-col gap-4">
+          <div className="w-full">
             {isEditing ? (
-              <EditTicketForm
-                ticket={ticket}
-                onCancel={() => setIsEditing(false)}
-              />
+              <div>
+                <EditTicketForm
+                  ticket={ticket}
+                  onCancel={() => setIsEditing(false)}
+                />
+              </div>
             ) : (
-              <button
-                onClick={() => setIsEditing(true)}
-                className="rounded-full bg-blue-100 text-blue-600 px-3 py-1 text-xl">
-                Edit
-              </button>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className=" flex-1 rounded-full bg-blue-100 text-blue-600 px-3 py-2">
+                  Edit
+                </button>
+
+                <button
+                  onClick={handleOnDelete}
+                  disabled={deleteMutation.isPending}
+                  className="flex-1 rounded-full bg-red-100 text-red-600 px-3 py-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                  {deleteMutation.isPending ? "Deleting..." : "Delete"}
+                </button>
+              </div>
             )}
-            <p className="rounded-full bg-green-100 text-green-600 px-3 py-1 text-xl">
-              Change status
-            </p>
-            <p className="rounded-full  bg-red-100 text-red-600 px-3 py-1 text-xl">
-              Delete
-            </p>
           </div>
         </section>
 
