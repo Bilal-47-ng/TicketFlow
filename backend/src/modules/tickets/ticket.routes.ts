@@ -8,6 +8,7 @@ import deleteTicketController, {
   updateTicketController,
 } from "./ticket.controller.js";
 import { requireAuth } from "../../middlewares/auth.middleware.js";
+import commentRouter from "../comments/comments.routes.js";
 
 const ticketRouter = Router();
 ticketRouter.use(requireAuth);
@@ -19,5 +20,7 @@ ticketRouter.get("/:id", getTicketControllerById);
 ticketRouter.post("/", createTicketController);
 ticketRouter.patch("/:id", updateTicketController);
 ticketRouter.delete("/:id", deleteTicketController);
+
+ticketRouter.use("/:ticketId/comments", commentRouter);
 
 export default ticketRouter;

@@ -4,6 +4,9 @@ import { priorityStyles, statusStyles } from "../constants/ticketStyles";
 import { EditTicketForm } from "../components/EditTicketForm";
 import { useState } from "react";
 import useDeleteTicket from "../hooks/useDeleteTicket";
+import CommentsList from "../../comments/components/commentsList";
+import CommentForm from "../../comments/components/CommentForm";
+import CommentHeader from "../../comments/components/CommentHeader";
 
 function TicketDetailPage() {
   const [isEditing, setIsEditing] = useState(false);
@@ -142,13 +145,16 @@ function TicketDetailPage() {
 
         <hr className="my-6 border-slate-200" />
 
-        <section className="flex flex-col">
-          <h2 className="text-lg font-semibold">Comments</h2>
-          <p className="text-slate-500">
-            Conversation and discussion related to this ticket
-          </p>
+        <section className="flex flex-col gap-6">
+          <CommentHeader ticketId={ticket.id} />
+
+          <CommentsList ticketId={ticket.id} />
+          <hr className="my-6 border-slate-200" />
+
+          <CommentForm ticket={ticket} />
         </section>
       </div>
+      <div className="rounded-lg border-slate-500"></div>
     </div>
   );
 }

@@ -1,28 +1,6 @@
 import { pool } from "../../config/db.js";
 import { TicketComment } from "../../types/comment.js";
 
-export async function createComment(
-  ticketId: string,
-  userId: string,
-  body: string,
-): Promise<TicketComment | undefined> {
-  const result = await pool.query<TicketComment>(
-    `
-    INSERT INTO ticket_comments (user_id, ticket_id, body)
-    SELECT $1, $2, $3
-    WHERE EXISTS (
-        SELECT 1
-        FROM tickets
-        WHERE id = $2 AND user_id = $1
-    )
-    returning *
-    `,
-    [userId, ticketId, body],
-  );
-
-  return result.rows[0];
-}
-
 export async function getCommentsByTicketId(
   ticketId: string,
   userId: string,
@@ -45,17 +23,23 @@ export async function getCommentsByTicketId(
   return result.rows;
 }
 
-export async function deleteComment(
-  commentId: string,
+export async function createComment(
+  ticketId: string,
   userId: string,
+  body: string,
 ): Promise<TicketComment | undefined> {
   const result = await pool.query<TicketComment>(
     `
-    DELETE FROM ticket_comments
-    WHERE id = $1 AND user_id = $2
-    RETURNING *
+    INSERT INTO ticket_comments (user_id, ticket_id, body)
+    SELECT $1, $2, $3
+    WHERE EXISTS (
+        SELECT 1
+        FROM tickets
+        WHERE id = $2 AND user_id = $1
+    )
+    returning *
     `,
-    [commentId, userId],
+    [userId, ticketId, body],
   );
 
   return result.rows[0];
@@ -63,6 +47,7 @@ export async function deleteComment(
 
 export async function updateComment(
   commentId: string,
+  ticketId: string,
   userId: string,
   body: string,
 ): Promise<TicketComment | undefined> {
@@ -70,10 +55,27 @@ export async function updateComment(
     `
     UPDATE ticket_comments
     SET body = $1
-    WHERE id = $2 AND user_id = $3
+    WHERE id = $2 AND user_id = $3 And ticket_id = $4
     RETURNING *
     `,
-    [body, commentId, userId],
+    [body, commentId, userId, ticketId],
+  );
+
+  return result.rows[0];
+}
+
+export async function deleteComment(
+  commentId: string,
+  ticketId: string,
+  userId: string,
+): Promise<TicketComment | undefined> {
+  const result = await pool.query<TicketComment>(
+    `
+    DELETE FROM ticket_comments
+    WHERE id = $1 AND user_id = $2 AND ticket_id = $3
+    RETURNING *
+    `,
+    [commentId, userId, ticketId],
   );
 
   return result.rows[0];
