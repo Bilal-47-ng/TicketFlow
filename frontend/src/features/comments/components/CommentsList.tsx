@@ -22,7 +22,7 @@ function CommentsList({ ticketId }: commentsListProps) {
   return (
     <div className="flex flex-col gap-2">
       {comments.map((comment) => (
-        <CommentItem key={comment.id} {...comment} />
+        <CommentItem key={comment.id} comment={comment} ticketId={ticketId} />
       ))}
     </div>
   );

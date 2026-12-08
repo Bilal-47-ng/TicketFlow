@@ -1,9 +1,14 @@
 import { User } from "lucide-react";
 import type { TicketComment } from "../types/comment.types";
+import EditComment from "./EditComment";
+import DeleteComment from "./DeleteComment";
 
-function CommentItem(comment: TicketComment) {
+type CommentItemProps = {
+  comment: TicketComment;
+  ticketId: string;
+};
+function CommentItem({ comment, ticketId }: CommentItemProps) {
   const formattedDate = new Date(comment.created_at).toLocaleString();
-
   return (
     <article className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4">
       {/* Avatar */}
@@ -28,6 +33,16 @@ function CommentItem(comment: TicketComment) {
         <p className="rounded-lg bg-slate-50 p-3 text-sm leading-6 text-slate-700 whitespace-pre-wrap wrap-break-word">
           {comment.body}
         </p>
+      </div>
+
+      <div>
+        <EditComment
+          ticketId={ticketId}
+          commentId={comment.id}
+          initialBody={comment.body}
+        />
+
+        <DeleteComment ticketId={ticketId} commentId={comment.id} />
       </div>
     </article>
   );

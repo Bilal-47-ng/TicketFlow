@@ -8,6 +8,7 @@ export async function getComments(ticketId: string): Promise<CommentsResponse> {
 
   return response.data;
 }
+
 export async function createComment(
   ticketId: string,
   body: string,
@@ -17,5 +18,28 @@ export async function createComment(
     { body },
   );
 
+  return response.data;
+}
+
+export async function updateComment(
+  ticketId: string,
+  commentId: string,
+  body: string,
+): Promise<CommentResponse> {
+  const response = await api.patch<CommentResponse>(
+    `/api/tickets/${ticketId}/comments/${commentId}`,
+    { body },
+  );
+
+  return response.data;
+}
+
+export async function deleteComment(
+  ticketId: string,
+  commentId: string,
+): Promise<CommentResponse> {
+  const response = await api.delete<CommentResponse>(
+    `/api/tickets/${ticketId}/comments/${commentId}`,
+  );
   return response.data;
 }
